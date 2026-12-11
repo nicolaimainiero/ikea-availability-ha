@@ -144,7 +144,7 @@ mit Verlauf. Der Aktualisieren-Button stößt eine sofortige Abfrage an.
 
 - Die IKEA-Schnittstellen sind nicht offiziell. Ändert IKEA sie, muss `api.py` angepasst werden.
 - Pro Land und Produkt wird eine Anfrage an IKEA gestellt; mehrere Häuser im selben Land kosten nichts extra.
-- Die Store-Liste (`stores.json`) stammt aus ikea-availability-checker (MIT-Lizenz).
+- Die Store-Liste (`stores.json`) stammt aus ikea-availability-checker (MIT-Lizenz, siehe `NOTICE.md`).
 - Dieses Projekt steht in keiner Verbindung zu IKEA.
 
 ### Umstieg von Version 1 (Add-on)
