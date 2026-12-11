@@ -100,7 +100,7 @@ class IkeaStockSensor(CoordinatorEntity[IkeaCoordinator], SensorEntity):
             "country": self._store.country_code,
             # availability
             "probability": item.get("probability"),
-            "restock_date": iso(item.get("restock_date")),
+            "restock_date": iso(item.get("restock_date")),  # plain date: "YYYY-MM-DD"
             "in_range": item.get("in_range"),
             "home_delivery_in_range": item.get("home_delivery_in_range"),
             "updated_at": iso(item.get("updated_at")),

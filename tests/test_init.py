@@ -46,7 +46,7 @@ async def test_flow_and_sensors(hass: HomeAssistant, mock_ikea) -> None:
     out = next(s for s in entities if s.attributes["store_id"] == "421")
     assert out.state == "0"
     assert out.attributes["probability"] == "OUT_OF_STOCK"
-    assert out.attributes["restock_date"].startswith("2026-12-18")
+    assert out.attributes["restock_date"] == "2026-12-18"
 
     # one request per country and product, not per store
     assert mock_ikea.await_count == 3 + 1  # +1 validation request in the flow

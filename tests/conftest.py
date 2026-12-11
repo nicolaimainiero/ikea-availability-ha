@@ -1,6 +1,6 @@
 """Shared fixtures: the IKEA API is mocked, no network access."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -29,7 +29,7 @@ def mock_ikea():
     async def availability(country, pid):
         return [
             _item("324", pid, 12),
-            _item("421", pid, 0, "OUT_OF_STOCK", datetime(2026, 12, 18, tzinfo=UTC)),
+            _item("421", pid, 0, "OUT_OF_STOCK", date(2026, 12, 18)),
             _item("999", pid, 1),  # store that is not configured
         ]
 

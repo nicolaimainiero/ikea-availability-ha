@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 import json
 import logging
 from pathlib import Path
@@ -87,6 +87,17 @@ def _parse_dt(value: Any) -> datetime | None:
         return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
         return None
+
+
+def _parse_date(value: Any) -> date | None:
+    """Calendar date such as restocks[].earliestDate ('2026-12-16')."""
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError:
+        parsed = _parse_dt(value)  # tolerate a full timestamp
+        return parsed.date() if parsed else None
 
 
 class IkeaApi:
@@ -172,7 +183,7 @@ class IkeaApi:
             )
         restocks = availability.get("restocks") or []
         if restocks:
-            result["restock_date"] = _parse_dt(restocks[0].get("earliestDate"))
+            result["restock_date"] = _parse_date(restocks[0].get("earliestDate"))
         return result
 
     # ------------------------------------------------------------ product info
