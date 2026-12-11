@@ -138,6 +138,9 @@ Produkte und Häuser, die in der Card stehen, aber nicht in der Integration eing
 Ein Klick auf Bild oder Name öffnet die Produktseite bei IKEA, ein Klick auf ein Badge den Sensor-Dialog
 mit Verlauf. Der Aktualisieren-Button stößt eine sofortige Abfrage an.
 
+Datum und Uhrzeit („Aktualisiert: …“, „Wieder ab …“) folgen den Profileinstellungen des angemeldeten
+Benutzers (Sprache, Datums- und Zeitformat, Zeitzone lokal/Server).
+
 ---
 
 ## Hinweise

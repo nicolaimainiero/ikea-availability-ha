@@ -127,8 +127,12 @@ class IkeaAvailabilityCard extends HTMLElement {
       const platform = hass.entities?.[st.entity_id]?.platform;
       return platform ? platform === DOMAIN : st.entity_id.startsWith("sensor.");
     });
-    // only re-render when one of our sensors changed
-    const signature = entities.map((st) => `${st.entity_id}|${st.last_updated}`).join(";");
+    // only re-render when one of our sensors or the user's date/time profile settings changed
+    const loc = hass.locale || {};
+    const signature =
+      JSON.stringify([loc.language, loc.time_format, loc.date_format, loc.time_zone, hass.config?.time_zone]) +
+      "#" +
+      entities.map((st) => `${st.entity_id}|${st.last_updated}`).join(";");
     if (signature === this._signature) return;
     this._signature = signature;
     this._entities = entities;
@@ -144,6 +148,45 @@ class IkeaAvailabilityCard extends HTMLElement {
 
   _locale() {
     return this._hass?.locale?.language || this._hass?.language || "de";
+  }
+
+  /**
+   * Formats a date as day + month (with `time` also hour + minute) following the
+   * profile settings of the logged-in user (hass.locale: date_format, time_format,
+   * time_zone). Every key is optional; missing keys keep the language default.
+   * `utc` formats in UTC: for calendar dates without a time of day (restock date),
+   * which must not be shifted by a time zone.
+   */
+  _formatDateTime(date, { time = true, utc = false } = {}) {
+    const loc = this._hass?.locale || {};
+    const serverTz = loc.time_zone === "server" ? this._hass?.config?.time_zone : undefined;
+    const timeZone = utc ? "UTC" : serverTz || undefined;
+
+    let hour12;
+    if (loc.time_format === "12") hour12 = true;
+    else if (loc.time_format === "24") hour12 = false;
+    else if (loc.time_format === "system") {
+      const hc = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
+      hour12 = hc === "h11" || hc === "h12";
+    }
+
+    const opts = { day: "2-digit", month: "2-digit", timeZone };
+    if (time) Object.assign(opts, { hour: "2-digit", minute: "2-digit", hour12 });
+
+    // "system": the browser's locale decides the date layout
+    const locale = loc.date_format === "system" ? undefined : this._locale();
+    const parts = new Intl.DateTimeFormat(locale, opts).formatToParts(date);
+
+    // DMY/MDY/YMD: keep the locale's skeleton (separators, trailing literal, date/time
+    // separator) and only swap day and month into the requested order. Only day and
+    // month are shown, so YMD orders like MDY.
+    const order = { DMY: ["day", "month"], MDY: ["month", "day"], YMD: ["month", "day"] }[loc.date_format];
+    if (order) {
+      const value = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const slots = parts.flatMap((p, i) => (p.type === "day" || p.type === "month" ? [i] : []));
+      slots.forEach((i, k) => (parts[i] = { type: order[k], value: value[order[k]] }));
+    }
+    return parts.map((p) => p.value).join("");
   }
 
   // ------------------------------------------------------------------ data
@@ -245,11 +288,14 @@ class IkeaAvailabilityCard extends HTMLElement {
     const value = this._config.show_stock_count ? String(stock) : "";
     let restock = "";
     if (this._config.show_restock && cls === "out" && a.restock_date) {
-      const d = new Date(a.restock_date);
+      // "YYYY-MM-DD" is a calendar date: format it in UTC so no time zone shifts the day.
+      // Older versions sent a full timestamp; that is still formatted like before.
+      const plain = /^\d{4}-\d{2}-\d{2}$/.test(String(a.restock_date));
+      const d = new Date(plain ? `${a.restock_date}T00:00:00Z` : a.restock_date);
       if (!isNaN(d)) {
-        restock = `<div class="restock">${esc(this._t("restock"))} ${d.toLocaleDateString(this._locale(), {
-          day: "2-digit",
-          month: "2-digit",
+        restock = `<div class="restock">${esc(this._t("restock"))} ${this._formatDateTime(d, {
+          time: false,
+          utc: plain,
         })}</div>`;
       }
     }
@@ -311,14 +357,7 @@ class IkeaAvailabilityCard extends HTMLElement {
     if (c.show_updated && this._entities.length) {
       const times = this._entities.map((st) => Date.parse(st.attributes.last_refresh)).filter((t) => !isNaN(t));
       const upd = times.length ? new Date(Math.max(...times)) : null;
-      const updText = upd
-        ? `${this._t("updated")}: ${upd.toLocaleString(this._locale(), {
-            day: "2-digit",
-            month: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-          })}`
-        : "";
+      const updText = upd ? `${this._t("updated")}: ${this._formatDateTime(upd)}` : "";
       footer = `<div class="footer">
           <span>${esc(updText)}</span>
           <button class="refresh ${this._loading ? "spin" : ""}" title="${esc(this._t("refresh"))}" ${
