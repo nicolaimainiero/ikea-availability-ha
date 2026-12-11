@@ -7,3 +7,6 @@ venv/
 
 # local Claude Code plugin logs
 observability/
+
+# local Claude Code worktrees
+.claude/worktrees/
