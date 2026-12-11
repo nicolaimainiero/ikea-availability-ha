@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 DOMAIN = "ikea_availability"
-VERSION = "2.0.0"
 
 CONF_STORES = "stores"
 CONF_PRODUCTS = "products"

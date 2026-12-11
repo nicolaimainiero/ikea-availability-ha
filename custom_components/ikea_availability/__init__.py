@@ -17,9 +17,10 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
+from homeassistant.loader import async_get_integration
 
 from .api import IkeaApi, load_stores
-from .const import CARD_FILENAME, CARD_URL_BASE, DOMAIN, VERSION
+from .const import CARD_FILENAME, CARD_URL_BASE, DOMAIN
 from .coordinator import IkeaConfigEntry, IkeaCoordinator
 
 PLATFORMS = [Platform.SENSOR]
@@ -31,7 +32,9 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await hass.http.async_register_static_paths(
         [StaticPathConfig(CARD_URL_BASE, str(Path(__file__).parent / "frontend"), False)]
     )
-    add_extra_js_url(hass, f"{CARD_URL_BASE}/{CARD_FILENAME}?v={VERSION}")
+    # cache busting: the version from manifest.json, so it changes with every release
+    integration = await async_get_integration(hass, DOMAIN)
+    add_extra_js_url(hass, f"{CARD_URL_BASE}/{CARD_FILENAME}?v={integration.version}")
     return True
 
 

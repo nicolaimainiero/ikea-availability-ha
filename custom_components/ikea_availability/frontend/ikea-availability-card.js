@@ -12,7 +12,7 @@
  * products: ["00263850", { id: "20275814", name: "KALLAX" }]
  */
 
-const CARD_VERSION = "2.0.0";
+const CARD_VERSION = "1.2.0";
 const DOMAIN = "ikea_availability";
 
 const I18N = {
