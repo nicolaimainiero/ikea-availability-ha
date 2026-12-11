@@ -1,0 +1,19 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that manifest version matches the tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version=$(jq -r .version custom_components/ikea_availability/manifest.json)
+          test "$tag" = "$version" || { echo "Tag $tag != manifest $version"; exit 1; }

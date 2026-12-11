@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IKEA availability",
+        "description": "Select the stores and enter the article numbers (e.g. 002.638.50, shown on the product page at ikea.com).",
+        "data": {
+          "stores": "Stores",
+          "products": "Article numbers",
+          "scan_interval": "Update interval",
+          "fetch_product_info": "Load name, image and price"
+        },
+        "data_description": {
+          "stores": "Order = column order in the card",
+          "products": "One field per article; several separated by commas also work",
+          "scan_interval": "Minutes between two requests to IKEA",
+          "fetch_product_info": "From the public ikea.com search, in the country of the first store"
+        }
+      }
+    },
+    "error": {
+      "no_stores": "Please select at least one store.",
+      "no_products": "Please enter at least one article number.",
+      "invalid_product": "Article numbers have 8 digits (e.g. 002.638.50).",
+      "unknown_product": "IKEA does not know the first article number in this country.",
+      "cannot_connect": "IKEA is unreachable or rejected the request."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "IKEA availability",
+        "description": "Select the stores and enter the article numbers (e.g. 002.638.50, shown on the product page at ikea.com).",
+        "data": {
+          "stores": "Stores",
+          "products": "Article numbers",
+          "scan_interval": "Update interval",
+          "fetch_product_info": "Load name, image and price"
+        },
+        "data_description": {
+          "stores": "Order = column order in the card",
+          "products": "One field per article; several separated by commas also work",
+          "scan_interval": "Minutes between two requests to IKEA",
+          "fetch_product_info": "From the public ikea.com search, in the country of the first store"
+        }
+      }
+    },
+    "error": {
+      "no_stores": "Please select at least one store.",
+      "no_products": "Please enter at least one article number.",
+      "invalid_product": "Article numbers have 8 digits (e.g. 002.638.50).",
+      "unknown_product": "IKEA does not know the first article number in this country.",
+      "cannot_connect": "IKEA is unreachable or rejected the request."
+    }
+  }
+}

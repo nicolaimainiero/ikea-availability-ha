@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IKEA Verfügbarkeit",
+        "description": "Wähle die Einrichtungshäuser und trage die Artikelnummern ein (z. B. 002.638.50, steht auf der Produktseite bei ikea.com).",
+        "data": {
+          "stores": "Einrichtungshäuser",
+          "products": "Artikelnummern",
+          "scan_interval": "Abfrageintervall",
+          "fetch_product_info": "Name, Bild und Preis laden"
+        },
+        "data_description": {
+          "stores": "Reihenfolge = Spaltenreihenfolge in der Card",
+          "products": "Ein Feld pro Artikel; mehrere durch Komma getrennt geht auch",
+          "scan_interval": "Minuten zwischen zwei Abfragen bei IKEA",
+          "fetch_product_info": "Aus der öffentlichen Suche von ikea.com, im Land des ersten Hauses"
+        }
+      }
+    },
+    "error": {
+      "no_stores": "Bitte mindestens ein Einrichtungshaus wählen.",
+      "no_products": "Bitte mindestens eine Artikelnummer eintragen.",
+      "invalid_product": "Artikelnummern haben 8 Ziffern (z. B. 002.638.50).",
+      "unknown_product": "IKEA kennt die erste Artikelnummer in diesem Land nicht.",
+      "cannot_connect": "IKEA ist nicht erreichbar oder hat die Anfrage abgelehnt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "IKEA Verfügbarkeit",
+        "description": "Wähle die Einrichtungshäuser und trage die Artikelnummern ein (z. B. 002.638.50, steht auf der Produktseite bei ikea.com).",
+        "data": {
+          "stores": "Einrichtungshäuser",
+          "products": "Artikelnummern",
+          "scan_interval": "Abfrageintervall",
+          "fetch_product_info": "Name, Bild und Preis laden"
+        },
+        "data_description": {
+          "stores": "Reihenfolge = Spaltenreihenfolge in der Card",
+          "products": "Ein Feld pro Artikel; mehrere durch Komma getrennt geht auch",
+          "scan_interval": "Minuten zwischen zwei Abfragen bei IKEA",
+          "fetch_product_info": "Aus der öffentlichen Suche von ikea.com, im Land des ersten Hauses"
+        }
+      }
+    },
+    "error": {
+      "no_stores": "Bitte mindestens ein Einrichtungshaus wählen.",
+      "no_products": "Bitte mindestens eine Artikelnummer eintragen.",
+      "invalid_product": "Artikelnummern haben 8 Ziffern (z. B. 002.638.50).",
+      "unknown_product": "IKEA kennt die erste Artikelnummer in diesem Land nicht.",
+      "cannot_connect": "IKEA ist nicht erreichbar oder hat die Anfrage abgelehnt."
+    }
+  }
+}
