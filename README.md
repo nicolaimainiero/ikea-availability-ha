@@ -157,7 +157,7 @@ mit Verlauf. Der Aktualisieren-Button stößt eine sofortige Abfrage an.
 ## Entwicklung
 
 ```bash
-pip install -r requirements_test.txt
+scripts/install_test_deps.sh   # inkl. passendem home-assistant-frontend
 pytest
 ```
 
